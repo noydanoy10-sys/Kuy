@@ -1,0 +1,55 @@
+-- 1. โหลด Rayfield UI Library
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- 2. สร้างหน้าต่างหลัก (Window)
+local Window = Rayfield:CreateWindow({
+   Name = "New HUD | Main Menu",
+   LoadingTitle = "กำลังโหลดสคริปต์...",
+   LoadingSubtitle = "by Community",
+   ConfigurationSaving = {
+      Enabled = false,
+      FolderName = nil,
+      FileName = "NewHUDConfig"
+   },
+   Discord = {
+      Enabled = false
+   },
+   KeySystem = false -- ตั้งเป็น true หากต้องการเปิดระบบใส่คีย์ก่อนเข้าใช้งาน
+})
+
+-- 3. สร้างแท็บเมนู (Tab)
+local MainTab = Window:CreateTab("หน้าหลัก", 4483362458) -- สามารถใส่ Icon ID ได้
+
+-- 4. เพิ่มองค์ประกอบต่างๆ ในแท็บ
+
+-- สร้างปุ่มกด (Button)
+MainTab:CreateButton({
+   Name = "ทดสอบการทำงาน",
+   Callback = function()
+       print("กดปุ่มทำงานเรียบร้อย!")
+   end,
+})
+
+-- สร้างสวิตช์เปิด/ปิด (Toggle)
+local AutoClickToggle = MainTab:CreateToggle({
+   Name = "เปิดระบบอัตโนมัติ (Auto Mode)",
+   CurrentValue = false,
+   Flag = "Toggle1",
+   Callback = function(Value)
+       print("สถานะการทำงาน:", Value)
+       -- ใส่ฟังก์ชันที่ต้องการให้ทำงานเมื่อเปิด/ปิดตรงนี้
+   end,
+})
+
+-- สร้างแถบปรับระดับ (Slider)
+MainTab:CreateSlider({
+   Name = "ปรับความเร็ว (Speed)",
+   Range = {1, 100},
+   Increment = 1,
+   Suffix = "%",
+   CurrentValue = 50,
+   Flag = "Slider1",
+   Callback = function(Value)
+       print("ปรับความเร็วเป็น:", Value)
+   end,
+})
